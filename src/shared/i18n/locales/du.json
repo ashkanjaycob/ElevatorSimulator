@@ -1,0 +1,11 @@
+{
+    "callElevator": "Lift roepen",
+    "floorCount": "Aantal verdiepingen",
+    "controlPanel": "Bedieningspaneel",
+    "language": "Taal",
+    "elevator": "Hijssysteem",
+    "addBuilding": "Gebouw toevoegen",
+    "elevatorsCount": "Aantal liften",
+    "decreaseElevatorFirst": "Verplaats de lift eerst naar een lagere verdieping voordat u verdiepingen verwijdert.",
+    "waiting": "Wachten..."
+}

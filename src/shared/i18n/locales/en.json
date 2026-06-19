@@ -1,0 +1,11 @@
+{
+    "callElevator": "Call Elevator",
+    "floorCount": "Number of Floors",
+    "controlPanel": "Control Panel",
+    "language": "Language",
+    "elevator": "Elevator",
+    "addBuilding": "Add Building",
+    "elevatorsCount": "Elevators Count",
+    "decreaseElevatorFirst": "Please decrease elevator to down floors then try to remove the floors.",
+    "waiting": "Waiting..."
+}
