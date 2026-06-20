@@ -1,7 +1,7 @@
 import { useTranslation } from "./shared/i18n/useTranslation";
 import { ControlPanel, PageWrapper, StyledFormField, StyledFormRoot, StyledLabel, StyledSelect, Title, BuildingsArea } from "./shared/ui/AppStyles";
 import { BuildingWidget } from './widgets/building/ui/BuildingWidget';
-import { useBuildingsFloor } from './widgets/building/lib/useBuildingsFloor';
+import { useBuildingsFloor } from './entities/building/model/useBuildings';
 
 function App() {
     const { t, language, setLanguage } = useTranslation();
