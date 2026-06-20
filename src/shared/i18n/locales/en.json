@@ -4,6 +4,7 @@
     "controlPanel": "Control Panel",
     "language": "Language",
     "elevator": "Elevator",
+    "building": "Building",
     "addBuilding": "Add Building",
     "elevatorsCount": "Elevators Count",
     "decreaseElevatorFirst": "Please decrease elevator to down floors then try to remove the floors.",
