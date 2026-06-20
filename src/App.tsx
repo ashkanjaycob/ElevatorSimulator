@@ -1,9 +1,11 @@
 import { useTranslation } from "./shared/i18n/useTranslation";
-import { ControlPanel, PageWrapper, StyledFormField, StyledFormRoot, StyledLabel, StyledSelect, Title } from "./shared/ui/AppStyles";
-
+import { ControlPanel, PageWrapper, StyledFormField, StyledFormRoot, StyledLabel, StyledSelect, Title, BuildingsArea } from "./shared/ui/AppStyles";
+import { BuildingWidget } from './widgets/building/ui/BuildingWidget';
+import { useBuildingsFloor } from './widgets/building/lib/useBuildingsFloor';
 
 function App() {
     const { t, language, setLanguage } = useTranslation();
+    const { buildings, updateBuilding } = useBuildingsFloor();
     return (
         <>
             <PageWrapper flexDirection={['column', 'column', 'row']} p={[3, 4, 5]}>
@@ -16,12 +18,16 @@ function App() {
                                     <option value="en">English</option>
                                     <option value="du">Deutsch</option>
                                 </StyledSelect>
-                            <div style={{ marginTop: '8px', fontSize: '14px' }}>
-                                {language === 'en' ? 'English' : language === 'du' ? 'Deutsch' : ''}
-                            </div>
                         </StyledFormField>
                     </StyledFormRoot>
                 </ControlPanel>
+
+            <BuildingsArea minHeight={['60vh', '70vh', '80vh']} p={[2, 3, 4]}>
+                {buildings.map(b => (
+                    <BuildingWidget key={b.id} building={b} updateBuilding={updateBuilding} />
+                ))}
+            </BuildingsArea>
+
             </PageWrapper>
         </>
     )

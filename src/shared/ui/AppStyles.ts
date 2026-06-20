@@ -19,3 +19,5 @@ export const StyledFormRoot = styled(Form.Root)` display: flex; flex-direction: 
 export const StyledFormField = styled(Form.Field)` display: flex; flex-direction: column; gap: 4px; `;
 export const StyledLabel = styled(Form.Label)` font-size: 12px; font-weight: bold; text-transform: uppercase; `;
 export const StyledSelect = styled.select` padding: 8px; border: 1px solid #ccc; border-radius: 4px; `;
+
+export const BuildingsArea = styled.div<LayoutProps & SpaceProps & FlexboxProps>` display: flex; align-items: flex-end; flex: 1; overflow-x: auto; gap: 32px; ${layout} ${space} ${flexbox} `;
