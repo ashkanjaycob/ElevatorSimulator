@@ -30,10 +30,16 @@ export const useBuildings = () => {
         setBuildings(buildings.map(b => {
             if (b.id !== id) return b;
             const newFloors = Math.max(3, Math.min(10, floors));
-            const highest = Math.max(...b.elevators.map(e => e.currentFloor));
-            if (highest > newFloors && newFloors < b.floorsCount) {
-                window.alert(t('decreaseElevatorFirst'));
-                return b;
+            
+            if (newFloors < b.floorsCount) {
+                const isElevatorTooHigh = b.elevators.some(e => e.currentFloor >= newFloors);
+                const hasStopTooHigh = b.elevators.some(e => e.stops.some(stop => stop >= newFloors));
+                const hasCallTooHigh = b.callQueue.some(call => call >= newFloors);
+
+                if (isElevatorTooHigh || hasStopTooHigh || hasCallTooHigh) {
+                    window.alert(t('decreaseElevatorFirst'));
+                    return b;
+                }
             }
             return { ...b, floorsCount: newFloors };
         }));
