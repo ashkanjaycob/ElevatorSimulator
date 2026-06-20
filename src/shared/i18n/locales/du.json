@@ -4,6 +4,7 @@
     "controlPanel": "Bedieningspaneel",
     "language": "Taal",
     "elevator": "Hijssysteem",
+    "building": "Gebouw",
     "addBuilding": "Gebouw toevoegen",
     "elevatorsCount": "Aantal liften",
     "decreaseElevatorFirst": "Verplaats de lift eerst naar een lagere verdieping voordat u verdiepingen verwijdert.",
