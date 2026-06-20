@@ -55,6 +55,12 @@ export const useBuildings = () => {
                     newElevators.push({ id: `e-${b.id}-${Date.now()}-${i}`, currentFloor: 0, direction: 'IDLE', stops: [], status: 'idle', doorState: 'closed' });
                 }
             } else if (valid < newElevators.length) {
+                const elevatorsToRemove = newElevators.slice(valid);
+                const isAnyBusy = elevatorsToRemove.some(e => e.status !== 'idle');
+                if (isAnyBusy) {
+                    window.alert("Cannot remove an elevator that is currently in use.");
+                    return b;
+                }
                 newElevators.length = valid;
             }
             return { ...b, elevators: newElevators };
