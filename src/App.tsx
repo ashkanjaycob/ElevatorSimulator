@@ -2,11 +2,11 @@ import { useTranslation } from "./shared/i18n/useTranslation";
 import * as Form from '@radix-ui/react-form';
 import { ControlPanel, PageWrapper, StyledFormField, StyledFormRoot, StyledLabel, StyledSelect, Title, Button, BuildingsArea, BuildingConfigCard, RemoveButton , StyledInput} from "./shared/ui/AppStyles";
 import { BuildingWidget } from './widgets/building/ui/BuildingWidget';
-import { useBuildingsFloor } from './entities/building/model/useBuildings';
+import { useBuildings } from './entities/building/model/useBuildings';
 
 function App() {
     const { t, language, setLanguage } = useTranslation();
-    const { buildings, updateBuilding , removeBuilding , addBuilding ,updateBuildingFloors, updateBuildingElevators,} = useBuildingsFloor();
+    const { buildings, updateBuilding , removeBuilding , addBuilding ,updateBuildingFloors, updateBuildingElevators,} = useBuildings();
     return (
         <>
             <PageWrapper flexDirection={['column', 'column', 'row']} p={[3, 4, 5]}>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { BuildingData } from '../../../entities/building/model/types';
 import { useTranslation } from '../../../shared/i18n/useTranslation';
 
-export const useBuildingsFloor = () => {
+export const useBuildings = () => {
     const { t } = useTranslation();
     const [buildings, setBuildings] = useState<BuildingData[]>([
         {
