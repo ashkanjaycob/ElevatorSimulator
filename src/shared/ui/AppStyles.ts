@@ -15,9 +15,17 @@ export const ControlPanel = styled.div<SpaceProps & LayoutProps>`
 `;
 export const Title = styled.h1` color: ${props => props.theme.colors.primary}; font-size: 24px; margin-bottom: 16px; `;
 
+export const Button = styled.button`
+    padding: 8px 16px; background: ${props => props.theme.colors.primary};
+    color: white; border: none; border-radius: 4px; font-weight: bold; margin-top: 8px;
+`;
+
 export const StyledFormRoot = styled(Form.Root)` display: flex; flex-direction: column; gap: 16px; `;
 export const StyledFormField = styled(Form.Field)` display: flex; flex-direction: column; gap: 4px; `;
 export const StyledLabel = styled(Form.Label)` font-size: 12px; font-weight: bold; text-transform: uppercase; `;
 export const StyledSelect = styled.select` padding: 8px; border: 1px solid #ccc; border-radius: 4px; `;
 
 export const BuildingsArea = styled.div<LayoutProps & SpaceProps & FlexboxProps>` display: flex; align-items: flex-end; flex: 1; overflow-x: auto; gap: 32px; ${layout} ${space} ${flexbox} `;
+
+export const RemoveButton = styled(Button)` background: ${props => props.theme.colors.accent}; margin-top: 0; `;
+export const BuildingConfigCard = styled.div` background: ${props => props.theme.colors.muted}; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; `;     
