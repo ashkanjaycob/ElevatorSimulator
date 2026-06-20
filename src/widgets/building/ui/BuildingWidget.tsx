@@ -4,7 +4,7 @@ import { Floor } from '../../../entities/floor/ui/Floor';
 import { Elevator } from '../../../entities/elevator/ui/Elevator';
 import { BuildingContainer } from '../../../entities/building/ui/BuildingContainer';
 import type { BuildingData } from '../../../entities/building/model/types.ts';
-import { useBuildingLogic } from '../../../entities/building/lib/useBuildingLogic.ts';
+import { useBuildingLogic } from '../../../entities/building/lib/useBuildingLogic';
 
 const ElevatorShaftWrapper = styled.div<LayoutProps>`
     position: absolute; top: 0; bottom: 0;

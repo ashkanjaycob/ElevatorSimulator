@@ -1,0 +1,21 @@
+import styled from "styled-components";
+import * as Form from '@radix-ui/react-form';
+import { layout, space, flexbox, type LayoutProps, type SpaceProps, type FlexboxProps } from 'styled-system';
+
+export const PageWrapper = styled.div<LayoutProps & SpaceProps & FlexboxProps>`
+    min-height: 100vh; display: flex; overflow: hidden; gap: 24px;
+    ${layout} ${space} ${flexbox}
+`;
+export const ControlPanel = styled.div<SpaceProps & LayoutProps>`
+    background: ${props => props.theme.colors.surface};
+    border-radius: ${props => props.theme.radii[2]}px;
+    box-shadow: ${props => props.theme.shadows.medium};
+    overflow-y: auto;
+    ${space} ${layout}
+`;
+export const Title = styled.h1` color: ${props => props.theme.colors.primary}; font-size: 24px; margin-bottom: 16px; `;
+
+export const StyledFormRoot = styled(Form.Root)` display: flex; flex-direction: column; gap: 16px; `;
+export const StyledFormField = styled(Form.Field)` display: flex; flex-direction: column; gap: 4px; `;
+export const StyledLabel = styled(Form.Label)` font-size: 12px; font-weight: bold; text-transform: uppercase; `;
+export const StyledSelect = styled.select` padding: 8px; border: 1px solid #ccc; border-radius: 4px; `;
