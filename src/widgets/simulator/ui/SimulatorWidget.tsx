@@ -36,7 +36,8 @@ export const SimulatorWidget = ({ building, index, updateBuilding }: SimulatorWi
         <BuildingContainer data-testid={`building-${building.id}`} width={['100%', '400px', '500px']} minWidth={minBuildingWidths}>
             <BuildingLabel>No {index}</BuildingLabel>
             {Array.from({ length: building.floorsCount }, (_, level) => {
-                const isWaiting = building.callQueue.includes(level) || building.elevators.some(e => e.stops.includes(level));
+                const isWaiting = building.callQueue.includes(level) || 
+                                  building.elevators.some(e => e.stops.includes(level) || (e.currentFloor === level && e.status === 'door-operating'));
                 return (
                     <Floor 
                         key={level} level={level} 
