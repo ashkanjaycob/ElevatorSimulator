@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
 import { TranslationContext } from './useTranslation';
-import en from './locales/en.json';
-import du from './locales/du.json';
-import fr from './locales/fr.json';
-import type { TranslationKeys } from './types';
+import { locales } from './locales';
 
-const dictionaries: Record<string, Record<string, string>> = { en, du, fr };
 const LANG_STORAGE_KEY = 'app_language';
 
 export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [language, setLanguageState] = useState<string>(() => {
-        return localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+        const stored = localStorage.getItem(LANG_STORAGE_KEY);
+
+        return stored && locales[stored] ? stored : 'en';
     });
 
     const setLanguage = (lang: string) => {
@@ -18,8 +16,8 @@ export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ c
         localStorage.setItem(LANG_STORAGE_KEY, lang);
     };
 
-    const t = (key: TranslationKeys): string => {
-        return dictionaries[language]?.[key] || (key as string);
+    const t = (key: string): string => {
+        return locales[language]?.translations[key] ?? locales['en']?.translations[key] ?? key;
     };
     return (
         <TranslationContext.Provider value={{ t, language, setLanguage }}>

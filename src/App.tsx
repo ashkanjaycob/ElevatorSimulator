@@ -1,4 +1,5 @@
 import { useTranslation } from "./shared/i18n/useTranslation";
+import { availableLanguages, locales } from "./shared/i18n/locales";
 import * as Form from '@radix-ui/react-form';
 import { ControlPanel, PageWrapper, StyledFormField, StyledFormRoot, StyledLabel, StyledSelect, Title, Button, BuildingsArea, BuildingConfigCard, RemoveButton , StyledInput} from "./shared/ui/AppStyles";
 import { SimulatorWidget } from './widgets/simulator/ui/SimulatorWidget.tsx';
@@ -23,9 +24,9 @@ function App() {
                         <StyledFormField name="language">
                             <StyledLabel>{t('language')}</StyledLabel>
                                 <StyledSelect data-testid="language-select" value={language} onChange={e => setLanguage(e.target.value)}>
-                                    <option value="en">English</option>
-                                    <option value="du">Deutsch</option>
-                                    <option value="fr">Français</option>
+                                    {availableLanguages.map(code => (
+                                        <option key={code} value={code}>{locales[code].displayName}</option>
+                                    ))}
                                 </StyledSelect>
                         </StyledFormField>
 
