@@ -1,0 +1,19 @@
+{
+    "_meta": {
+        "displayName": "Español"
+    },
+    "callElevator": "Llamar al ascensor",
+    "floorCount": "Número de pisos",
+    "controlPanel": "Panel de control",
+    "language": "Idioma",
+    "elevator": "Ascensor",
+    "building": "Edificio",
+    "addBuilding": "Añadir edificio",
+    "elevatorsCount": "Número de ascensores",
+    "decreaseElevatorFirst": "Por favor, baje el ascensor antes de intentar eliminar pisos.",
+    "cannotRemoveElevator": "No se puede eliminar un ascensor que está actualmente en servicio.",
+    "waiting": "En espera...",
+    "theme": "Tema",
+    "light": "☀️ Claro",
+    "dark": "🌙 Oscuro"
+}
