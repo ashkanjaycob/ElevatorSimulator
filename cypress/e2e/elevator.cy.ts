@@ -1,7 +1,6 @@
 /// <reference types="cypress" />
 describe('Elevator System User Journeys', () => {
     beforeEach(() => {
-        // Visit the app (resolved against baseUrl in cypress.config.ts)
         cy.visit('/');
     });
 
