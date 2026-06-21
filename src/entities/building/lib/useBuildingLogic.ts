@@ -34,24 +34,32 @@ export const useBuildingLogic = (
         }
     };
 
-    const calculateCostForDispatcher = (elevator: ElevatorData, targetFloor: number) => {
+    /**
+     * Returns the cost (in floors) for an elevator to serve a target floor.
+     * Lower cost = better candidate. Infinity = cannot serve.
+     *
+     * Rules:
+     *  - idle / door-operating  → pure distance (available at currentFloor)
+     *  - moving DOWN, target still ahead on the way down → distance to target
+     *  - moving UP              → Infinity (cannot intercept below its destination)
+     */
+    const calculateCost = (elevator: ElevatorData, targetFloor: number): number => {
         const { currentFloor, direction, status, stops } = elevator;
 
-        // 1. Idle elevator
-        if (status === 'idle' && stops.length === 0) {
+        // 1. Idle or finishing a door sequence — available at currentFloor
+        if (status === 'idle' || status === 'door-operating') {
             return Math.abs(currentFloor - targetFloor);
         }
 
-        // 2. Elevator moving DOWN
+        // 2. Moving DOWN — can intercept if target is still ahead
         if (direction === 'DOWN') {
-            // Can intercept if it hasn't passed targetFloor yet and has stops below targetFloor
-            const minStop = stops.length > 0 ? Math.min(...stops) : currentFloor;
-            if (currentFloor > targetFloor && minStop <= targetFloor) {
+            const lowestStop = stops.length > 0 ? Math.min(...stops) : currentFloor;
+            if (targetFloor >= lowestStop && targetFloor <= currentFloor) {
                 return currentFloor - targetFloor;
             }
         }
 
-        // 3. Elevator moving UP or other statuses (e.g. door operating) cannot intercept
+        // 3. Moving UP — cannot intercept any floor en route
         return Infinity;
     };
 
@@ -68,7 +76,7 @@ export const useBuildingLogic = (
 
             for (const e of elevators) {
                 const currentE = elevatorsUpdates.get(e.id) || e;
-                const cost = calculateCostForDispatcher(currentE, floor);
+                const cost = calculateCost(currentE, floor);
                 if (cost < minCost) {
                     minCost = cost;
                     bestElevator = currentE;
@@ -76,25 +84,34 @@ export const useBuildingLogic = (
             }
 
             if (bestElevator && minCost < Infinity) {
-                // If it was idle
-                if (bestElevator.status === 'idle' && bestElevator.stops.length === 0) {
-                    const updatedElevator: ElevatorData = {
-                        ...bestElevator,
-                        stops: [floor],
-                        status: 'moving',
-                        direction: floor > bestElevator.currentFloor ? 'UP' : (floor < bestElevator.currentFloor ? 'DOWN' : 'IDLE')
-                    };
-                    elevatorsUpdates.set(updatedElevator.id, updatedElevator);
-                } 
-                // If it was already moving DOWN and intercepting
-                else if (bestElevator.direction === 'DOWN') {
-                    const newStops = Array.from(new Set([...bestElevator.stops, floor])).sort((a, b) => b - a); // Descending order
-                    const updatedElevator: ElevatorData = {
-                        ...bestElevator,
-                        stops: newStops
-                    };
-                    elevatorsUpdates.set(updatedElevator.id, updatedElevator);
-                }
+                const best = bestElevator;
+
+                // Determine the direction this elevator will travel to the new stop
+                const resolvedDirection = (): ElevatorData['direction'] => {
+                    if (best.direction !== 'IDLE') return best.direction;
+                    if (floor > best.currentFloor) return 'UP';
+                    if (floor < best.currentFloor) return 'DOWN';
+                    return 'IDLE';
+                };
+
+                const dir = resolvedDirection();
+
+                // Insert new stop and keep the list ordered by travel direction
+                const newStops = Array.from(new Set([...best.stops, floor])).sort(
+                    dir === 'DOWN' ? (a, b) => b - a : (a, b) => a - b
+                );
+
+                const updatedElevator: ElevatorData = {
+                    ...best,
+                    stops: newStops,
+                    direction: dir,
+                    // Only promote status when the elevator is fully idle.
+                    // door-operating elevators keep that status; triggerDoorSequence
+                    // will transition them to 'moving' once the doors close.
+                    status: best.status === 'idle' ? 'moving' : best.status,
+                };
+
+                elevatorsUpdates.set(updatedElevator.id, updatedElevator);
                 newQueue = newQueue.filter(f => f !== floor);
             }
         }
