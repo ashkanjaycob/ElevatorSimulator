@@ -1,7 +1,7 @@
 import { useTranslation } from "./shared/i18n/useTranslation";
 import * as Form from '@radix-ui/react-form';
 import { ControlPanel, PageWrapper, StyledFormField, StyledFormRoot, StyledLabel, StyledSelect, Title, Button, BuildingsArea, BuildingConfigCard, RemoveButton , StyledInput} from "./shared/ui/AppStyles";
-import { BuildingWidget } from './widgets/building/ui/BuildingWidget';
+import { SimulatorWidget } from './widgets/building/ui/SimulatorWidget.tsx';
 import { useBuildings } from './entities/building/model/useBuildings';
 
 function App() {
@@ -47,7 +47,7 @@ function App() {
 
             <BuildingsArea minHeight={['60vh', '70vh', '80vh']} p={[2, 3, 4]}>
                 {buildings.map(b => (
-                    <BuildingWidget key={b.id} building={b} updateBuilding={updateBuilding} />
+                    <SimulatorWidget key={b.id} building={b} updateBuilding={updateBuilding} />
                 ))}
             </BuildingsArea>
 

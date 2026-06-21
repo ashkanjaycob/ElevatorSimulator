@@ -14,11 +14,11 @@ const ElevatorShaftWrapper = styled.div<LayoutProps>`
 `;
 const ElevatorLane = styled.div` position: relative; flex: 1; `;
 
-interface BuildingWidgetProps {
+interface SimulatorWidgetProps {
     building: BuildingData;
     updateBuilding: (id: string, updater: (prev: BuildingData) => BuildingData) => void;
 }
-export const BuildingWidget = ({ building, updateBuilding }: BuildingWidgetProps) => {
+export const SimulatorWidget = ({ building, updateBuilding }: SimulatorWidgetProps) => {
     const { callElevator } = useBuildingLogic(building, updateBuilding);
     const elevatorsCount = building.elevators.length;
     const shaftWidths = [`${elevatorsCount * 60}px`, `${elevatorsCount * 75}px`, `${elevatorsCount * 90}px`];
