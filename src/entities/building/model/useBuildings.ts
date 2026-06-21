@@ -58,7 +58,7 @@ export const useBuildings = () => {
                 const elevatorsToRemove = newElevators.slice(valid);
                 const isAnyBusy = elevatorsToRemove.some(e => e.status !== 'idle');
                 if (isAnyBusy) {
-                    window.alert("Cannot remove an elevator that is currently in use.");
+                    window.alert(t('cannotRemoveElevator'));
                     return b;
                 }
                 newElevators.length = valid;
