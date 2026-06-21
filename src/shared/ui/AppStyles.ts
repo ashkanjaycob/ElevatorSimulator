@@ -23,8 +23,8 @@ export const Button = styled.button`
 export const StyledFormRoot = styled(Form.Root)` display: flex; flex-direction: column; gap: 16px; `;
 export const StyledFormField = styled(Form.Field)` display: flex; flex-direction: column; gap: 4px; `;
 export const StyledLabel = styled(Form.Label)` font-size: 12px; font-weight: bold; text-transform: uppercase; `;
-export const StyledSelect = styled.select` padding: 8px; border: 1px solid #ccc; border-radius: 4px; `;
-export const StyledInput = styled.input` padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100%; `;
+export const StyledSelect = styled.select` padding: 8px; border: 1px solid ${props => props.theme.colors.inputBorder}; border-radius: 4px; background: ${props => props.theme.colors.surface}; color: ${props => props.theme.colors.text}; `;
+export const StyledInput = styled.input` padding: 8px; border: 1px solid ${props => props.theme.colors.inputBorder}; border-radius: 4px; width: 100%; background: ${props => props.theme.colors.surface}; color: ${props => props.theme.colors.text}; `;
 
 export const BuildingsArea = styled.div<LayoutProps & SpaceProps & FlexboxProps>` display: flex; align-items: flex-end; flex: 1; overflow-x: auto; gap: 32px; ${layout} ${space} ${flexbox} `;
 

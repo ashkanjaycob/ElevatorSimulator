@@ -3,15 +3,22 @@ import * as Form from '@radix-ui/react-form';
 import { ControlPanel, PageWrapper, StyledFormField, StyledFormRoot, StyledLabel, StyledSelect, Title, Button, BuildingsArea, BuildingConfigCard, RemoveButton , StyledInput} from "./shared/ui/AppStyles";
 import { SimulatorWidget } from './widgets/building/ui/SimulatorWidget.tsx';
 import { useBuildings } from './entities/building/model/useBuildings';
+import { useAppTheme } from './shared/theme/AppThemeProvider';
 
 function App() {
+    const { isDarkMode, toggleTheme } = useAppTheme();
     const { t, language, setLanguage } = useTranslation();
     const { buildings, updateBuilding , removeBuilding , addBuilding ,updateBuildingFloors, updateBuildingElevators,} = useBuildings();
     return (
         <>
             <PageWrapper flexDirection={['column', 'column', 'row']} p={[3, 4, 5]}>
                 <ControlPanel p={[3, 4, 5]} width={['100%', '100%', '300px']}>
-                    <Title>{t('controlPanel')}</Title>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                        <Title style={{ marginBottom: 0 }}>{t('controlPanel')}</Title>
+                        <Button onClick={toggleTheme}>
+                            {isDarkMode ? '☀️ Light' : '🌙 Dark'}
+                        </Button>
+                    </div>
                     <StyledFormRoot onSubmit={e => e.preventDefault()}>
                         <StyledFormField name="language">
                             <StyledLabel>{t('language')}</StyledLabel>
