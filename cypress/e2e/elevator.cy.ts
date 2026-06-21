@@ -1,8 +1,8 @@
 /// <reference types="cypress" />
 describe('Elevator System User Journeys', () => {
     beforeEach(() => {
-        // Visit the local dev server
-        cy.visit('http://localhost:5174'); 
+        // Visit the app (resolved against baseUrl in cypress.config.ts)
+        cy.visit('/');
     });
 
     it('should move elevator to floor 5 when user calls it', () => {
