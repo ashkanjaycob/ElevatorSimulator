@@ -15,33 +15,33 @@ function App() {
                     <StyledFormRoot onSubmit={e => e.preventDefault()}>
                         <StyledFormField name="language">
                             <StyledLabel>{t('language')}</StyledLabel>
-                                <StyledSelect value={language} onChange={e => setLanguage(e.target.value)}>
+                                <StyledSelect data-testid="language-select" value={language} onChange={e => setLanguage(e.target.value)}>
                                     <option value="en">English</option>
                                     <option value="du">Deutsch</option>
                                 </StyledSelect>
                         </StyledFormField>
 
                         {buildings.map((b, idx) => (
-                        <BuildingConfigCard key={b.id}>
+                        <BuildingConfigCard key={b.id} data-testid={`building-card-${b.id}`}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <h3>{t('building')} {idx + 1}</h3>
-                                {buildings.length > 1 && <RemoveButton onClick={() => removeBuilding(b.id)}>×</RemoveButton>}
+                                {buildings.length > 1 && <RemoveButton data-testid={`remove-building-${b.id}`} onClick={() => removeBuilding(b.id)}>×</RemoveButton>}
                             </div>
                             <StyledFormField name={`floors-${b.id}`}>
                                 <StyledLabel>{t('floorCount')}</StyledLabel>
                                 <Form.Control asChild>
-                                    <StyledInput type="number" min={3} max={10} value={b.floorsCount} onChange={e => updateBuildingFloors(b.id, Number(e.target.value))} />
+                                    <StyledInput data-testid={`floors-input-${b.id}`} type="number" min={3} max={10} value={b.floorsCount} onChange={e => updateBuildingFloors(b.id, Number(e.target.value))} />
                                 </Form.Control>
                             </StyledFormField>
                             <StyledFormField name={`elevators-${b.id}`}>
                                 <StyledLabel>{t('elevatorsCount')}</StyledLabel>
                                 <Form.Control asChild>
-                                    <StyledInput type="number" min={1} max={10} value={b.elevators.length} onChange={e => updateBuildingElevators(b.id, Number(e.target.value))} />
+                                    <StyledInput data-testid={`elevators-input-${b.id}`} type="number" min={1} max={10} value={b.elevators.length} onChange={e => updateBuildingElevators(b.id, Number(e.target.value))} />
                                 </Form.Control>
                             </StyledFormField>
                         </BuildingConfigCard>
                     ))}
-                    <Button onClick={addBuilding}>{t('addBuilding')}</Button>
+                    <Button data-testid="add-building" onClick={addBuilding}>{t('addBuilding')}</Button>
                     </StyledFormRoot>
                 </ControlPanel>
 
