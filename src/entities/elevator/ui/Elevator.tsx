@@ -2,9 +2,9 @@ import { useState } from 'react';
 import styled from 'styled-components';
 import { layout, position, type LayoutProps, type PositionProps } from 'styled-system';
 import { useTheme } from 'styled-components';
-import elevatorClosed from '../../../assets/elevator/Elevator-Door.png';
-import elevatorSemiOpen from '../../../assets/elevator/Elevator-Door-semi-open.png';
-import elevatorOpen from '../../../assets/elevator/Elevator-Door-open.png';
+import elevatorClosed from '../../../assets/elevator/Elevator-Door.webp';
+import elevatorSemiOpen from '../../../assets/elevator/Elevator-Door-semi-open.webp';
+import elevatorOpen from '../../../assets/elevator/Elevator-Door-open.webp';
 
 const ElevatorContainer = styled.div<LayoutProps & PositionProps>`
     position: absolute;
