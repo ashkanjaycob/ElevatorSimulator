@@ -35,8 +35,7 @@ npm test
 **Run End-to-End Tests (Cypress)**
 Simulates a real user interacting with the UI, clicking call buttons, adding buildings, and verifying DOM updates.
 ```bash
-npx cypress run
-# Or to open the interactive UI:
-npx cypress open
+npm run test:e2e
+npm run cypress:open
 ```
 ---
