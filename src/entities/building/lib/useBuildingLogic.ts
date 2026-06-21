@@ -1,216 +1,178 @@
 import { useEffect, useRef } from 'react';
 import type { BuildingData, ElevatorData } from '../model/types';
 
+export const DOOR_OPERATION_SECONDS = 3;
+
+export const calculateEstimatedSeconds = (elevator: ElevatorData, targetFloor: number): number => {
+    let seconds = 0;
+
+    if (elevator.status === 'door-operating') {
+        seconds += DOOR_OPERATION_SECONDS;
+    }
+
+    let pos = elevator.currentFloor;
+    for (const stop of elevator.stops) {
+        seconds += Math.abs(pos - stop);
+        seconds += DOOR_OPERATION_SECONDS;
+        pos = stop;
+    }
+
+    seconds += Math.abs(pos - targetFloor);
+    return seconds;
+};
+
+export const dispatch = (state: BuildingData): BuildingData => {
+    if (state.callQueue.length === 0) return state;
+
+    let   callQueue = [...state.callQueue];
+    const elevators = state.elevators.map(e => ({ ...e }));
+    let   changed   = false;
+
+    for (const floor of [...callQueue]) {
+
+        if (callQueue.indexOf(floor) === -1) continue;
+
+        let bestIdx = -1;
+        let minCost = Infinity;
+
+        for (let i = 0; i < elevators.length; i++) {
+            const cost = calculateEstimatedSeconds(elevators[i], floor);
+            if (cost < minCost || (cost === minCost && bestIdx !== -1 && elevators[i].stops.length < elevators[bestIdx].stops.length)) {
+                minCost = cost; bestIdx = i;
+            }
+        }
+
+        if (bestIdx === -1) continue;
+
+        const elev = elevators[bestIdx];
+
+        const resolveDirection = (): ElevatorData['direction'] => {
+            if (elev.stops.length > 0) return elev.direction;
+            if (floor > elev.currentFloor) return 'UP';
+            if (floor < elev.currentFloor) return 'DOWN';
+            return 'IDLE'; 
+        };
+
+        elevators[bestIdx] = {
+            ...elev,
+            stops:     [...elev.stops, floor],
+            direction: resolveDirection(),
+            status:    elev.status === 'idle' ? 'moving' : elev.status,
+        };
+
+        callQueue = callQueue.filter(f => f !== floor);
+        changed   = true;
+    }
+
+    return changed ? { ...state, callQueue, elevators } : state;
+};
+
 export const useBuildingLogic = (
     building: BuildingData,
-    updateBuilding: (id: string, updater: (prev: BuildingData) => BuildingData) => void
+    updateBuilding: (id: string, updater: (prev: BuildingData) => BuildingData) => void,
 ) => {
-    const buildingRef = useRef(building);
-    
+    const buildingRef = useRef<BuildingData>(building);
     useEffect(() => {
         buildingRef.current = building;
     }, [building]);
 
-    // ── Dispatch Engine ──
+    const doorTimers = useRef<Map<string, number>>(new Map());
+
     const callElevator = (floor: number) => {
-        const { elevators, callQueue } = buildingRef.current;
-        
-        // 1. Is an elevator already at this floor and doors are open/opening?
-        if (elevators.some(e => e.currentFloor === floor && e.status === 'door-operating')) {
-            return;
-        }
+        updateBuilding(buildingRef.current.id, (prev) => {
+            if (prev.elevators.some(e =>
+                e.currentFloor === floor && e.status === 'door-operating'
+            )) return prev;
 
-        // 2. Is an elevator already assigned to this floor?
-        if (elevators.some(e => e.stops.includes(floor))) {
-            return;
-        }
+            if (prev.elevators.some(e => e.stops.indexOf(floor) !== -1)) return prev;
 
-        // 3. Add to global call queue
-        if (!callQueue.includes(floor)) {
-            updateBuilding(buildingRef.current.id, (prev) => ({
-                ...prev,
-                callQueue: [...prev.callQueue, floor]
-            }));
-        }
-    };
+            if (prev.callQueue.indexOf(floor) !== -1) return prev;
 
-    const calculateCostForDispatcher = (elevator: ElevatorData, targetFloor: number) => {
-        const { currentFloor, direction, status, stops } = elevator;
-
-        // 1. Idle elevator
-        if (status === 'idle' && stops.length === 0) {
-            return Math.abs(currentFloor - targetFloor);
-        }
-
-        // 2. Elevator moving DOWN
-        if (direction === 'DOWN') {
-            // Can intercept if it hasn't passed targetFloor yet and has stops below targetFloor
-            const minStop = stops.length > 0 ? Math.min(...stops) : currentFloor;
-            if (currentFloor > targetFloor && minStop <= targetFloor) {
-                return currentFloor - targetFloor;
-            }
-        }
-
-        // 3. Elevator moving UP or other statuses (e.g. door operating) cannot intercept
-        return Infinity;
-    };
-
-    const dispatchCalls = () => {
-        const { elevators, callQueue } = buildingRef.current;
-        if (callQueue.length === 0) return;
-
-        let newQueue = [...callQueue];
-        const elevatorsUpdates = new Map<string, ElevatorData>();
-
-        for (const floor of callQueue) {
-            let bestElevator: ElevatorData | null = null;
-            let minCost = Infinity;
-
-            for (const e of elevators) {
-                const currentE = elevatorsUpdates.get(e.id) || e;
-                const cost = calculateCostForDispatcher(currentE, floor);
-                if (cost < minCost) {
-                    minCost = cost;
-                    bestElevator = currentE;
-                }
-            }
-
-            if (bestElevator && minCost < Infinity) {
-                // If it was idle
-                if (bestElevator.status === 'idle' && bestElevator.stops.length === 0) {
-                    const updatedElevator: ElevatorData = {
-                        ...bestElevator,
-                        stops: [floor],
-                        status: 'moving',
-                        direction: floor > bestElevator.currentFloor ? 'UP' : (floor < bestElevator.currentFloor ? 'DOWN' : 'IDLE')
-                    };
-                    elevatorsUpdates.set(updatedElevator.id, updatedElevator);
-                } 
-                // If it was already moving DOWN and intercepting
-                else if (bestElevator.direction === 'DOWN') {
-                    const newStops = Array.from(new Set([...bestElevator.stops, floor])).sort((a, b) => b - a); // Descending order
-                    const updatedElevator: ElevatorData = {
-                        ...bestElevator,
-                        stops: newStops
-                    };
-                    elevatorsUpdates.set(updatedElevator.id, updatedElevator);
-                }
-                newQueue = newQueue.filter(f => f !== floor);
-            }
-        }
-
-        if (elevatorsUpdates.size > 0) {
-            updateBuilding(buildingRef.current.id, (prev) => {
-                const updatedElevators = prev.elevators.map(e => 
-                    elevatorsUpdates.has(e.id) ? elevatorsUpdates.get(e.id)! : e
-                );
-                return { ...prev, callQueue: newQueue, elevators: updatedElevators };
-            });
-        }
+            return dispatch({ ...prev, callQueue: [...prev.callQueue, floor] });
+        });
     };
 
     useEffect(() => {
-        dispatchCalls();
-    }, [building.callQueue, building.elevators]);
+        const interval = setInterval(() => {
+            const state = buildingRef.current;
+            const patches = new Map<string, Partial<ElevatorData>>();
+            const becameIdleThisTick: string[] = [];
 
-    const tickElevators = () => {
-        const currentBuilding = buildingRef.current;
-        const elevatorsUpdates = new Map<string, ElevatorData>();
+            for (const elevator of state.elevators) {
 
-        for (const elevator of currentBuilding.elevators) {
-            // If doors are operating, pause movement
-            if (elevator.status === 'door-operating') continue;
+                if (elevator.status === 'door-operating') {
+                    const remaining = doorTimers.current.get(elevator.id) ?? 0;
 
-            if (elevator.stops.length > 0) {
-                let dir = elevator.direction;
-                if (dir === 'IDLE') {
-                    dir = elevator.stops[0] > elevator.currentFloor ? 'UP' : 'DOWN';
-                }
+                    if (remaining > 1) {
+                        patches.set(elevator.id, { doorState: 'open' });
+                        doorTimers.current.set(elevator.id, remaining - 1);
 
-                // Reverse direction if no stops ahead
-                const hasStopsAhead = dir === 'UP' 
-                    ? elevator.stops.some(s => s >= elevator.currentFloor)
-                    : elevator.stops.some(s => s <= elevator.currentFloor);
+                    } else if (remaining === 1) {
+                        patches.set(elevator.id, { doorState: 'semi-open' });
+                        doorTimers.current.set(elevator.id, 0);
 
-                if (!hasStopsAhead) {
-                    dir = dir === 'UP' ? 'DOWN' : 'UP';
-                }
-
-                // Did we arrive at a stop?
-                if (elevator.stops.includes(elevator.currentFloor)) {
-                    elevatorsUpdates.set(elevator.id, {
-                        ...elevator,
-                        direction: dir,
-                        stops: elevator.stops.filter(s => s !== elevator.currentFloor),
-                        status: 'door-operating',
-                        doorState: 'semi-open'
-                    });
-                    
-                    triggerDoorSequence(elevator.id);
+                    } else {
+                        const hasMoreStops = elevator.stops.length > 0;
+                        patches.set(elevator.id, {
+                            doorState: 'closed',
+                            status:    hasMoreStops ? 'moving' : 'idle',
+                            direction: hasMoreStops ? elevator.direction : 'IDLE',
+                        });
+                        doorTimers.current.delete(elevator.id);
+                        if (!hasMoreStops) becameIdleThisTick.push(elevator.id);
+                    }
                     continue; 
                 }
 
-                // Move 1 floor towards destination
-                const nextFloor = dir === 'UP' ? elevator.currentFloor + 1 : elevator.currentFloor - 1;
-                
-                elevatorsUpdates.set(elevator.id, {
-                    ...elevator,
-                    direction: dir,
-                    currentFloor: nextFloor,
-                    status: 'moving'
-                });
+                if (elevator.status !== 'moving') continue;
 
-            } else if (elevator.status === 'moving' || elevator.direction !== 'IDLE') {
-                // No more stops, become idle
-                elevatorsUpdates.set(elevator.id, {
-                    ...elevator,
-                    status: 'idle',
-                    direction: 'IDLE'
-                });
-            }
-        }
+                if (elevator.stops.length === 0) {
+                    patches.set(elevator.id, { status: 'idle', direction: 'IDLE' });
+                    becameIdleThisTick.push(elevator.id);
+                    continue;
+                }
 
-        if (elevatorsUpdates.size > 0) {
-            updateBuilding(currentBuilding.id, prev => ({
-                ...prev,
-                elevators: prev.elevators.map(e => elevatorsUpdates.has(e.id) ? elevatorsUpdates.get(e.id)! : e)
-            }));
-        }
-    };
+                const target = elevator.stops[0];
 
-    const triggerDoorSequence = (elevatorId: string) => {
-        setTimeout(() => {
-            setElevatorState(elevatorId, { doorState: 'open' });
-            setTimeout(() => {
-                setElevatorState(elevatorId, { doorState: 'semi-open' });
-                setTimeout(() => {
-                    const latestElevator = buildingRef.current.elevators.find(e => e.id === elevatorId);
-                    const hasMoreStops = latestElevator ? latestElevator.stops.length > 0 : false;
-                    
-                    setElevatorState(elevatorId, { 
-                        doorState: 'closed', 
-                        status: hasMoreStops ? 'moving' : 'idle',
-                        direction: hasMoreStops ? (latestElevator?.direction || 'IDLE') : 'IDLE'
+                if (elevator.currentFloor === target) {
+                    patches.set(elevator.id, {
+                        stops:     elevator.stops.slice(1), 
+                        status:    'door-operating',
+                        doorState: 'semi-open',
                     });
-                }, 500);
-            }, 2000);
-        }, 500);
-    };
+                    doorTimers.current.set(elevator.id, DOOR_OPERATION_SECONDS);
 
-    const setElevatorState = (elevatorId: string, partial: Partial<ElevatorData>) => {
-        updateBuilding(buildingRef.current.id, (prevBuilding) => ({
-            ...prevBuilding,
-            elevators: prevBuilding.elevators.map(e => 
-                e.id === elevatorId ? { ...e, ...partial } : e
-            )
-        }));
-    };
+                } else {
+                    const nextFloor   = target > elevator.currentFloor
+                        ? elevator.currentFloor + 1
+                        : elevator.currentFloor - 1;
+                    const newDirection: ElevatorData['direction'] =
+                        target > elevator.currentFloor ? 'UP' : 'DOWN';
 
-    // ── Movement Engine (Tick Loop) ──
-    useEffect(() => {
-        const interval = setInterval(() => {
-            tickElevators();
+                    patches.set(elevator.id, {
+                        currentFloor: nextFloor,
+                        direction:    newDirection,
+                    });
+                }
+            }
+
+            if (patches.size === 0) return;
+
+            updateBuilding(state.id, (prev) => {
+                const newElevators = prev.elevators.map(e => {
+                    const patch = patches.get(e.id);
+                    return patch ? { ...e, ...patch } : e;
+                });
+
+                const next: BuildingData = { ...prev, elevators: newElevators };
+
+                return becameIdleThisTick.length > 0 && prev.callQueue.length > 0
+                    ? dispatch(next)
+                    : next;
+            });
+
         }, 1000);
+
         return () => clearInterval(interval);
     }, []);
 

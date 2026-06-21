@@ -1,4 +1,7 @@
 {
+    "_meta": {
+        "displayName": "English"
+    },
     "callElevator": "Call Elevator",
     "floorCount": "Number of Floors",
     "controlPanel": "Control Panel",
@@ -8,5 +11,9 @@
     "addBuilding": "Add Building",
     "elevatorsCount": "Elevators Count",
     "decreaseElevatorFirst": "Please decrease elevator to down floors then try to remove the floors.",
-    "waiting": "Waiting..."
+    "cannotRemoveElevator": "Cannot remove an elevator that is currently in use.",
+    "waiting": "Waiting...",
+    "theme": "Theme",
+    "light": "☀️ Light",
+    "dark": "🌙 Dark"
 }

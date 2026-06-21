@@ -1,4 +1,3 @@
-import du from './locales/du.json';
 import en from './locales/en.json';
 
-export type TranslationKeys = keyof typeof en & keyof typeof du;
+export type TranslationKeys = Exclude<keyof typeof en, '_meta'>;

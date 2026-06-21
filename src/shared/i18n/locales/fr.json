@@ -1,0 +1,19 @@
+{
+    "_meta": {
+        "displayName": "Français"
+    },
+    "callElevator": "Appeler l'ascenseur",
+    "floorCount": "Nombre d'étages",
+    "controlPanel": "Panneau de contrôle",
+    "language": "Langue",
+    "elevator": "Ascenseur",
+    "building": "Bâtiment",
+    "addBuilding": "Ajouter un bâtiment",
+    "elevatorsCount": "Nombre d'ascenseurs",
+    "decreaseElevatorFirst": "Veuillez faire descendre l'ascenseur avant d'essayer de supprimer des étages.",
+    "cannotRemoveElevator": "Impossible de retirer un ascenseur actuellement en service.",
+    "waiting": "En attente...",
+    "theme": "Thème",
+    "light": "☀️ Clair",
+    "dark": "🌙 Sombre"
+}

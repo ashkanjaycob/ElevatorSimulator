@@ -1,4 +1,7 @@
 {
+    "_meta": {
+        "displayName": "Deutsch"
+    },
     "callElevator": "Lift roepen",
     "floorCount": "Aantal verdiepingen",
     "controlPanel": "Bedieningspaneel",
@@ -8,5 +11,9 @@
     "addBuilding": "Gebouw toevoegen",
     "elevatorsCount": "Aantal liften",
     "decreaseElevatorFirst": "Verplaats de lift eerst naar een lagere verdieping voordat u verdiepingen verwijdert.",
-    "waiting": "Wachten..."
+    "cannotRemoveElevator": "Een lift die momenteel in gebruik is, kan niet worden verwijderd.",
+    "waiting": "Wachten...",
+    "theme": "Thema",
+    "light": "☀️ Licht",
+    "dark": "🌙 Donker"
 }

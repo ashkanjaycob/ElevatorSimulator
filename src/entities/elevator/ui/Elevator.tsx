@@ -2,9 +2,9 @@ import { useState } from 'react';
 import styled from 'styled-components';
 import { layout, position, type LayoutProps, type PositionProps } from 'styled-system';
 import { useTheme } from 'styled-components';
-import elevatorClosed from '../../../assets/elevator/Elevator-Door.png';
-import elevatorSemiOpen from '../../../assets/elevator/Elevator-Door-semi-open.png';
-import elevatorOpen from '../../../assets/elevator/Elevator-Door-open.png';
+import elevatorClosed from '../../../assets/elevator/Elevator-Door.webp';
+import elevatorSemiOpen from '../../../assets/elevator/Elevator-Door-semi-open.webp';
+import elevatorOpen from '../../../assets/elevator/Elevator-Door-open.webp';
 
 const ElevatorContainer = styled.div<LayoutProps & PositionProps>`
     position: absolute;
@@ -17,8 +17,9 @@ const ElevatorImage = styled.img` width: 100%; height: 100%; object-fit: contain
 interface ElevatorProps {
     currentFloor: number;
     doorState?: 'closed' | 'semi-open' | 'open';
+    elevatorId?: string;
 }
-export const Elevator = ({ currentFloor, doorState = 'closed' }: ElevatorProps) => {
+export const Elevator = ({ currentFloor, doorState = 'closed', elevatorId }: ElevatorProps) => {
     const theme = useTheme();
     const [prevFloor, setPrevFloor] = useState(currentFloor);
     const [duration, setDuration] = useState(0);
@@ -39,12 +40,14 @@ export const Elevator = ({ currentFloor, doorState = 'closed' }: ElevatorProps) 
 
     return (
         <ElevatorContainer
-            width={['46px', '60px', '72px']}
-            height={['60px', '75px', '90px']}
+            data-testid={elevatorId ? `elevator-${elevatorId}` : 'elevator'}
+            data-current-floor={currentFloor}
+            width={['32px', '60px', '72px']}
+            height={['42px', '75px', '90px']}
             bottom={bottomValues}
             style={{ transition: `bottom ${duration}s linear` }}
         >
-            <ElevatorImage src={getDoorImage()} alt="Elevator Cabin" />
+            <ElevatorImage data-testid={elevatorId ? `elevator-door-${elevatorId}` : 'elevator-door'} src={getDoorImage()} alt="Elevator Cabin" />
         </ElevatorContainer>
     );
 };
