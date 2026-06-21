@@ -69,14 +69,15 @@ describe('Elevator System User Journeys', () => {
     });
 
     it('should dynamically update the number of floors and elevators', () => {
-        // Update floor count to 5
-        cy.get('[data-testid="floors-input-b-1"]').type('{selectall}5');
-        // Assert there are only 5 floors rendered (floor-0 to floor-4)
+        // Update floor count to 5 (starts at 7, so minus twice)
+        cy.get('[data-testid="floors-minus-b-1"]').click();
+        cy.get('[data-testid="floors-minus-b-1"]').click();
+        cy.get('[data-testid="floors-input-b-1"]').should('have.value', '5');
         cy.get('[data-testid^="floor-"]').should('have.length', 5);
 
-        // Update elevator count to 3
-        cy.get('[data-testid="elevators-input-b-1"]').type('{selectall}3');
-        // Assert there are 3 elevator lanes
+        // Update elevators to 3 (starts at 2, so plus once)
+        cy.get('[data-testid="elevators-plus-b-1"]').click();
+        cy.get('[data-testid="elevators-input-b-1"]').should('have.value', '3');
         cy.get('[data-testid^="elevator-lane-"]').should('have.length', 3);
     });
 });
