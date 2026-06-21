@@ -25,12 +25,12 @@ Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
    ```
    Open your browser and navigate to `http://localhost:5173`.
    Also available on Vercel =>>>>>>>>>>>> https://elevator-simulator-beryl.vercel.app/
-### Adding New Languages
-To add a new language without rebuilding the application:
-1. Copy an existing JSON file in `/public/locales/` (e.g., `en.json`) and rename it (e.g., `es.json`).
-2. Translate the values inside the new JSON file.
-3. Open `/public/locales/registry.json` and add your new language code to the list.
-4. Refresh your browser!
+### Adding New Languages (Vercel/GitHub Workflow)
+Because this application is designed for serverless environments like Vercel, "dropping a file" means committing it to your code repository. The Vite build system will ignore the `public` folder during compilation, so no JavaScript rebuilds are necessary.
+1. Go to your GitHub repository and navigate to the `public/locales/` folder.
+2. Add a new JSON file (e.g., `es.json`) with your translated values.
+3. Edit the `public/locales/registry.json` file in GitHub and add your new language code to the list.
+4. Commit the changes. Vercel will auto-deploy the static files instantly, and your new language will appear upon refreshing the browser!
 ## Testing
 The project employs a dual-layered testing strategy to guarantee stability.
 **Run Unit Tests (Jest)**
