@@ -42,8 +42,8 @@ export const Elevator = ({ currentFloor, doorState = 'closed', elevatorId }: Ele
         <ElevatorContainer
             data-testid={elevatorId ? `elevator-${elevatorId}` : 'elevator'}
             data-current-floor={currentFloor}
-            width={['46px', '60px', '72px']}
-            height={['60px', '75px', '90px']}
+            width={['32px', '60px', '72px']}
+            height={['42px', '75px', '90px']}
             bottom={bottomValues}
             style={{ transition: `bottom ${duration}s linear` }}
         >

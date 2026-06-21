@@ -52,9 +52,9 @@ function App() {
                     </StyledFormRoot>
                 </ControlPanel>
 
-            <BuildingsArea minHeight={['60vh', '70vh', '80vh']} p={[2, 3, 4]}>
-                {buildings.map(b => (
-                    <SimulatorWidget key={b.id} building={b} updateBuilding={updateBuilding} />
+            <BuildingsArea flexDirection="row" alignItems="flex-end" minHeight={['60vh', '70vh', '80vh']} p={[2, 3, 4]}>
+                {buildings.map((b, idx) => (
+                    <SimulatorWidget key={b.id} index={idx + 1} building={b} updateBuilding={updateBuilding} />
                 ))}
             </BuildingsArea>
 

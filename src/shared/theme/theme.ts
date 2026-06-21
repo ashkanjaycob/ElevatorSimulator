@@ -6,9 +6,9 @@ const baseTheme = {
     fontWeights: { bold: 700 },
     radii: [0, 4, 8],
     sizes: {
-        floor: ['70px', '85px', '100px'],   
-        elevator: ['46px', '60px', '72px'],   
-        elevatorHeight: ['60px', '75px', '90px'],
+        floor: ['50px', '85px', '100px'],   
+        elevator: ['32px', '60px', '72px'],   
+        elevatorHeight: ['42px', '75px', '90px'],
     },
     shadows: { small: '0 1px 3px rgba(0,0,0,0.12)', medium: '0 4px 6px rgba(0,0,0,0.1)' }
 };

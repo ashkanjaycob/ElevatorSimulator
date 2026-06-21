@@ -3,7 +3,7 @@ import * as Form from '@radix-ui/react-form';
 import { layout, space, flexbox, type LayoutProps, type SpaceProps, type FlexboxProps } from 'styled-system';
 
 export const PageWrapper = styled.div<LayoutProps & SpaceProps & FlexboxProps>`
-    min-height: 100vh; display: flex; overflow: hidden; gap: 24px;
+    min-height: 100vh; display: flex; overflow-y: auto; overflow-x: hidden; gap: 24px;
     ${layout} ${space} ${flexbox}
 `;
 export const ControlPanel = styled.div<SpaceProps & LayoutProps>`
@@ -26,7 +26,7 @@ export const StyledLabel = styled(Form.Label)` font-size: 12px; font-weight: bol
 export const StyledSelect = styled.select` padding: 8px; border: 1px solid ${props => props.theme.colors.inputBorder}; border-radius: 4px; background: ${props => props.theme.colors.surface}; color: ${props => props.theme.colors.text}; `;
 export const StyledInput = styled.input` padding: 8px; border: 1px solid ${props => props.theme.colors.inputBorder}; border-radius: 4px; width: 100%; background: ${props => props.theme.colors.surface}; color: ${props => props.theme.colors.text}; `;
 
-export const BuildingsArea = styled.div<LayoutProps & SpaceProps & FlexboxProps>` display: flex; align-items: flex-end; flex: 1; overflow-x: auto; gap: 32px; ${layout} ${space} ${flexbox} `;
+export const BuildingsArea = styled.div<LayoutProps & SpaceProps & FlexboxProps>` display: flex; flex: 1; overflow: auto; gap: 32px; ${layout} ${space} ${flexbox} `;
 
 export const RemoveButton = styled(Button)` background: ${props => props.theme.colors.accent}; margin-top: 0; `;
 export const BuildingConfigCard = styled.div` background: ${props => props.theme.colors.muted}; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; `;     
