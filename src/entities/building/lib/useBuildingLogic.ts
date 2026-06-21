@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'react';
 import type { BuildingData, ElevatorData } from '../model/types';
 
+import dingSoundPath from '../../../assets/elevator/soundreality-ding.mp3';
+
+const arrivalSound = typeof Audio !== 'undefined' ? new Audio(dingSoundPath) : null;
+
 export const DOOR_OPERATION_SECONDS = 3;
 
 export const calculateEstimatedSeconds = (elevator: ElevatorData, targetFloor: number): number => {
@@ -141,6 +145,11 @@ export const useBuildingLogic = (
                         doorState: 'semi-open',
                     });
                     doorTimers.current.set(elevator.id, DOOR_OPERATION_SECONDS);
+                    
+                    if (arrivalSound) {
+                        arrivalSound.currentTime = 0;
+                        arrivalSound.play().catch(() => {});
+                    }
 
                 } else {
                     const nextFloor   = target > elevator.currentFloor

@@ -39,7 +39,7 @@ function App() {
                         <BuildingConfigCard key={b.id} data-testid={`building-card-${b.id}`}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <h3>{t('building')} {idx + 1}</h3>
-                                {buildings.length > 1 && <RemoveButton data-testid={`remove-building-${b.id}`} onClick={() => removeBuilding(b.id)}>×</RemoveButton>}
+                                {buildings.length > 1 && <RemoveButton title="Remove this building" data-testid={`remove-building-${b.id}`} onClick={() => removeBuilding(b.id)}>🗑️ Delete</RemoveButton>}
                             </div>
                             <StyledFormField name={`floors-${b.id}`}>
                                 <StyledLabel>{t('floorCount')}</StyledLabel>

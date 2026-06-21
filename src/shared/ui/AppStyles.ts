@@ -28,7 +28,17 @@ export const StyledInput = styled.input` padding: 8px; border: 1px solid ${props
 
 export const BuildingsArea = styled.div<LayoutProps & SpaceProps & FlexboxProps>` display: flex; flex: 1; overflow: auto; gap: 32px; ${layout} ${space} ${flexbox} `;
 
-export const RemoveButton = styled(Button)` background: ${props => props.theme.colors.accent}; margin-top: 0; `;
+export const RemoveButton = styled(Button)` 
+    background: ${props => props.theme.colors.accent}; 
+    margin-top: 0; 
+    display: flex; 
+    align-items: center; 
+    gap: 6px; 
+    font-size: 14px;
+    padding: 6px 12px;
+    transition: opacity 0.2s;
+    &:hover { opacity: 0.8; }
+`;
 export const BuildingConfigCard = styled.div` background: ${props => props.theme.colors.muted}; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; `;     
 
 export const StepperContainer = styled.div`
