@@ -1,5 +1,4 @@
 import { useTranslation } from "./shared/i18n/useTranslation";
-import { availableLanguages, locales } from "./shared/i18n/locales";
 
 import { ControlPanel, PageWrapper, StyledFormField, StyledFormRoot, StyledLabel, StyledSelect, Title, Button, BuildingsArea, BuildingConfigCard, RemoveButton , StepperContainer, StepperButton, StepperValue} from "./shared/ui/AppStyles";
 import { SimulatorWidget } from './widgets/simulator/ui/SimulatorWidget.tsx';
@@ -8,7 +7,7 @@ import { useAppTheme } from './shared/theme/AppThemeProvider';
 
 function App() {
     const { isDarkMode, toggleTheme } = useAppTheme();
-    const { t, language, setLanguage } = useTranslation();
+    const { t, language, setLanguage, availableLanguages } = useTranslation();
     const { buildings, updateBuilding , removeBuilding , addBuilding ,updateBuildingFloors, updateBuildingElevators,} = useBuildings();
     return (
         <>
@@ -21,9 +20,9 @@ function App() {
                         <div style={{ display: 'flex', gap: '16px' }}>
                             <StyledFormField name="language" style={{ flex: 1 }}>
                                 <StyledLabel>{t('language')}</StyledLabel>
-                                    <StyledSelect data-testid="language-select" value={language} onChange={e => setLanguage(e.target.value)}>
-                                        {availableLanguages.map(code => (
-                                            <option key={code} value={code}>{locales[code].displayName}</option>
+                                    <StyledSelect value={language} onChange={(e) => setLanguage(e.target.value)}>
+                                        {availableLanguages.map(lang => (
+                                            <option key={lang.code} value={lang.code}>{lang.displayName}</option>
                                         ))}
                                     </StyledSelect>
                             </StyledFormField>
