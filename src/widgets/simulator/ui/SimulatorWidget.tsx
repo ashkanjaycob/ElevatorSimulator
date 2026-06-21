@@ -1,10 +1,10 @@
 import styled from 'styled-components';
 import { layout, type LayoutProps } from 'styled-system';
-import { Floor } from '../../../entities/floor/ui/Floor';
-import { Elevator } from '../../../entities/elevator/ui/Elevator';
-import { BuildingContainer } from '../../../entities/building/ui/BuildingContainer';
+import { Floor } from '../../../entities/floor/ui/Floor.tsx';
+import { Elevator } from '../../../entities/elevator/ui/Elevator.tsx';
+import { BuildingContainer } from '../../../entities/building/ui/BuildingContainer.tsx';
 import type { BuildingData } from '../../../entities/building/model/types.ts';
-import { useBuildingLogic } from '../../../entities/building/lib/useBuildingLogic';
+import { useBuildingLogic } from '../../../entities/building/lib/useBuildingLogic.ts';
 
 const ElevatorShaftWrapper = styled.div<LayoutProps>`
     position: absolute; top: 0; bottom: 0;

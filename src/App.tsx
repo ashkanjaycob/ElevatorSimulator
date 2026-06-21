@@ -1,7 +1,7 @@
 import { useTranslation } from "./shared/i18n/useTranslation";
 import * as Form from '@radix-ui/react-form';
 import { ControlPanel, PageWrapper, StyledFormField, StyledFormRoot, StyledLabel, StyledSelect, Title, Button, BuildingsArea, BuildingConfigCard, RemoveButton , StyledInput} from "./shared/ui/AppStyles";
-import { SimulatorWidget } from './widgets/building/ui/SimulatorWidget.tsx';
+import { SimulatorWidget } from './widgets/simulator/ui/SimulatorWidget.tsx';
 import { useBuildings } from './entities/building/model/useBuildings';
 import { useAppTheme } from './shared/theme/AppThemeProvider';
 
