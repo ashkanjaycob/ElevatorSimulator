@@ -10,5 +10,9 @@
   {
     "code": "du",
     "displayName": "Deutsch"
+  },
+    {
+    "code": "es",
+     "displayName": "Español"
   }
 ]
