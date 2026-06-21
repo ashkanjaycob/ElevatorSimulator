@@ -50,12 +50,12 @@ export const Floor = ({ level, elevatorsCount, onCall, isWaiting = false }: Floo
     const shaftWidths = [`${elevatorsCount * 60}px`, `${elevatorsCount * 75}px`, `${elevatorsCount * 90}px`];
 
     return (
-        <FloorContainer height={['70px', '85px', '100px']}>
+        <FloorContainer data-testid={`floor-${level}`} height={['70px', '85px', '100px']}>
             <Wall><Window width={['35px', '48px', '60px']} height={['30px', '40px', '50px']} bg="window" /></Wall>
             {elevatorsCount > 0 ? <Shaft width={shaftWidths} /> : <div style={{ flex: 1 }} />}
             <Wall>
                 <FloorBadge>{displayLevel}</FloorBadge>
-                <CallButton onClick={onCall} $isWaiting={isWaiting}>
+                <CallButton data-testid={`call-button-${level}`} onClick={onCall} $isWaiting={isWaiting}>
                     {isWaiting ? t('waiting') : t('callElevator')}
                 </CallButton>
             </Wall>
