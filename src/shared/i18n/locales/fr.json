@@ -1,0 +1,12 @@
+{
+    "callElevator": "Appeler l'ascenseur",
+    "floorCount": "Nombre d'étages",
+    "controlPanel": "Panneau de contrôle",
+    "language": "Langue",
+    "elevator": "Ascenseur",
+    "building": "Bâtiment",
+    "addBuilding": "Ajouter un bâtiment",
+    "elevatorsCount": "Nombre d'ascenseurs",
+    "decreaseElevatorFirst": "Veuillez faire descendre l'ascenseur avant d'essayer de supprimer des étages.",
+    "waiting": "En attente..."
+}

@@ -25,6 +25,7 @@ function App() {
                                 <StyledSelect data-testid="language-select" value={language} onChange={e => setLanguage(e.target.value)}>
                                     <option value="en">English</option>
                                     <option value="du">Deutsch</option>
+                                    <option value="fr">Français</option>
                                 </StyledSelect>
                         </StyledFormField>
 
