@@ -37,7 +37,7 @@ function App() {
                             <StyledFormField name={`floors-${b.id}`}>
                                 <StyledLabel>{t('floorCount')}</StyledLabel>
                                 <Form.Control asChild>
-                                    <StyledInput data-testid={`floors-input-${b.id}`} type="number" min={3} max={10} value={b.floorsCount} onChange={e => updateBuildingFloors(b.id, Number(e.target.value))} />
+                                    <StyledInput data-testid={`floors-input-${b.id}`} type="number" min={1} max={10} value={b.floorsCount} onChange={e => updateBuildingFloors(b.id, Number(e.target.value))} />
                                 </Form.Control>
                             </StyledFormField>
                             <StyledFormField name={`elevators-${b.id}`}>

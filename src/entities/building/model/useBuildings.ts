@@ -29,7 +29,7 @@ export const useBuildings = () => {
     const updateBuildingFloors = (id: string, floors: number) => {
         setBuildings(buildings.map(b => {
             if (b.id !== id) return b;
-            const newFloors = Math.max(3, Math.min(10, floors));
+            const newFloors = Math.max(1, Math.min(10, floors));
             
             if (newFloors < b.floorsCount) {
                 const isElevatorTooHigh = b.elevators.some(e => e.currentFloor >= newFloors);
