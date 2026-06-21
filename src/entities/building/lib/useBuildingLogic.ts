@@ -1,20 +1,24 @@
 import { useEffect, useRef } from 'react';
 import type { BuildingData, ElevatorData } from '../model/types';
 
-export const calculateCost = (elevator: ElevatorData, targetFloor: number): number => {
-    if (elevator.status === 'idle' || elevator.status === 'door-operating') {
-        return Math.abs(elevator.currentFloor - targetFloor);
+export const DOOR_OPERATION_SECONDS = 3;
+
+export const calculateEstimatedSeconds = (elevator: ElevatorData, targetFloor: number): number => {
+    let seconds = 0;
+
+    if (elevator.status === 'door-operating') {
+        seconds += DOOR_OPERATION_SECONDS;
     }
 
-    let cost = 0;
-    let pos  = elevator.currentFloor;
+    let pos = elevator.currentFloor;
     for (const stop of elevator.stops) {
-        cost += Math.abs(pos - stop);
-        pos   = stop;
+        seconds += Math.abs(pos - stop);
+        seconds += DOOR_OPERATION_SECONDS;
+        pos = stop;
     }
 
-    cost += Math.abs(pos - targetFloor);
-    return cost;
+    seconds += Math.abs(pos - targetFloor);
+    return seconds;
 };
 
 export const dispatch = (state: BuildingData): BuildingData => {
@@ -25,12 +29,17 @@ export const dispatch = (state: BuildingData): BuildingData => {
     let   changed   = false;
 
     for (const floor of [...callQueue]) {
+
+        if (callQueue.indexOf(floor) === -1) continue;
+
         let bestIdx = -1;
         let minCost = Infinity;
 
         for (let i = 0; i < elevators.length; i++) {
-            const cost = calculateCost(elevators[i], floor);
-            if (cost < minCost) { minCost = cost; bestIdx = i; }
+            const cost = calculateEstimatedSeconds(elevators[i], floor);
+            if (cost < minCost || (cost === minCost && bestIdx !== -1 && elevators[i].stops.length < elevators[bestIdx].stops.length)) {
+                minCost = cost; bestIdx = i;
+            }
         }
 
         if (bestIdx === -1) continue;
@@ -58,9 +67,6 @@ export const dispatch = (state: BuildingData): BuildingData => {
     return changed ? { ...state, callQueue, elevators } : state;
 };
 
-
-const DOOR_TICKS = 3;
-
 export const useBuildingLogic = (
     building: BuildingData,
     updateBuilding: (id: string, updater: (prev: BuildingData) => BuildingData) => void,
@@ -75,9 +81,7 @@ export const useBuildingLogic = (
     const callElevator = (floor: number) => {
         updateBuilding(buildingRef.current.id, (prev) => {
             if (prev.elevators.some(e =>
-                e.currentFloor === floor &&
-                (e.status === 'door-operating' ||
-                    (e.status === 'idle' && e.stops.length === 0))
+                e.currentFloor === floor && e.status === 'door-operating'
             )) return prev;
 
             if (prev.elevators.some(e => e.stops.indexOf(floor) !== -1)) return prev;
@@ -90,8 +94,8 @@ export const useBuildingLogic = (
 
     useEffect(() => {
         const interval = setInterval(() => {
-            const state            = buildingRef.current;
-            const patches          = new Map<string, Partial<ElevatorData>>();
+            const state = buildingRef.current;
+            const patches = new Map<string, Partial<ElevatorData>>();
             const becameIdleThisTick: string[] = [];
 
             for (const elevator of state.elevators) {
@@ -136,7 +140,7 @@ export const useBuildingLogic = (
                         status:    'door-operating',
                         doorState: 'semi-open',
                     });
-                    doorTimers.current.set(elevator.id, DOOR_TICKS);
+                    doorTimers.current.set(elevator.id, DOOR_OPERATION_SECONDS);
 
                 } else {
                     const nextFloor   = target > elevator.currentFloor

@@ -12,5 +12,8 @@
     "elevatorsCount": "Elevators Count",
     "decreaseElevatorFirst": "Please decrease elevator to down floors then try to remove the floors.",
     "cannotRemoveElevator": "Cannot remove an elevator that is currently in use.",
-    "waiting": "Waiting..."
+    "waiting": "Waiting...",
+    "theme": "Theme",
+    "light": "☀️ Light",
+    "dark": "🌙 Dark"
 }

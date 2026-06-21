@@ -12,5 +12,8 @@
     "elevatorsCount": "Nombre d'ascenseurs",
     "decreaseElevatorFirst": "Veuillez faire descendre l'ascenseur avant d'essayer de supprimer des étages.",
     "cannotRemoveElevator": "Impossible de retirer un ascenseur actuellement en service.",
-    "waiting": "En attente..."
+    "waiting": "En attente...",
+    "theme": "Thème",
+    "light": "☀️ Clair",
+    "dark": "🌙 Sombre"
 }
