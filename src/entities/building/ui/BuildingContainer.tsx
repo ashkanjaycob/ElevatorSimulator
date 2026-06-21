@@ -9,6 +9,7 @@ export const BuildingContainer = styled.div<LayoutProps & SpaceProps>`
     margin-top: auto;
     position: relative;
     border-radius: ${props => props.theme.radii[2]}px;
+    flex-shrink: 0;
     ${layout}
     ${space}
 `;

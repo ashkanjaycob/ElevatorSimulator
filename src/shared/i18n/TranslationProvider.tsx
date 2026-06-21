@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { TranslationContext } from './useTranslation';
 import en from './locales/en.json';
 import du from './locales/du.json';
+import fr from './locales/fr.json';
 import type { TranslationKeys } from './types';
 
-const dictionaries: Record<string, Record<string, string>> = { en, du };
+const dictionaries: Record<string, Record<string, string>> = { en, du, fr };
 const LANG_STORAGE_KEY = 'app_language';
 
 export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

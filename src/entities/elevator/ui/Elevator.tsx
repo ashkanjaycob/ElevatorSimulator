@@ -2,9 +2,9 @@ import { useState } from 'react';
 import styled from 'styled-components';
 import { layout, position, type LayoutProps, type PositionProps } from 'styled-system';
 import { useTheme } from 'styled-components';
-import elevatorClosed from '../../../assets/elevator/Elevator-Door.png';
-import elevatorSemiOpen from '../../../assets/elevator/Elevator-Door-semi-open.png';
-import elevatorOpen from '../../../assets/elevator/Elevator-Door-open.png';
+import elevatorClosed from '../../../assets/elevator/Elevator-Door.webp';
+import elevatorSemiOpen from '../../../assets/elevator/Elevator-Door-semi-open.webp';
+import elevatorOpen from '../../../assets/elevator/Elevator-Door-open.webp';
 
 const ElevatorContainer = styled.div<LayoutProps & PositionProps>`
     position: absolute;
@@ -42,8 +42,8 @@ export const Elevator = ({ currentFloor, doorState = 'closed', elevatorId }: Ele
         <ElevatorContainer
             data-testid={elevatorId ? `elevator-${elevatorId}` : 'elevator'}
             data-current-floor={currentFloor}
-            width={['46px', '60px', '72px']}
-            height={['60px', '75px', '90px']}
+            width={['32px', '60px', '72px']}
+            height={['42px', '75px', '90px']}
             bottom={bottomValues}
             style={{ transition: `bottom ${duration}s linear` }}
         >
