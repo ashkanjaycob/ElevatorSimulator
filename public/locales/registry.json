@@ -14,5 +14,9 @@
     {
     "code": "es",
      "displayName": "Español"
+  },
+      {
+    "code": "fa",
+     "displayName": "persian"
   }
 ]
